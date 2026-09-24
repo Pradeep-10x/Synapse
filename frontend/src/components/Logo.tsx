@@ -8,7 +8,7 @@ interface LogoProps {
 export default function Logo({ className = "w-10 h-10", to }: LogoProps) {
     const content = (
         <img
-            src="/logo1.svg"
+            src="/logo.png"
             alt="Orbit Logo"
             className={`${className} object-contain`}
         />
