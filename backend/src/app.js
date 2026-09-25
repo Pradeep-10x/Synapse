@@ -29,12 +29,10 @@ import { swaggerSpec } from './swagger.js';
 
 const app = express()
 
-// Trust a single proxy hop (Render/Vercel) so req.ip and rate limiting are
-// accurate without letting clients spoof X-Forwarded-For.
+// Trust one proxy hop (Render) so req.ip is real and can't be spoofed via X-Forwarded-For.
 app.set("trust proxy", 1);
 
-// Explicit origin allowlist for credentialed CORS. Never reflect arbitrary
-// origins while credentials are enabled.
+// We send credentials, so stick to an explicit allowlist and never reflect the origin back.
 const allowedOrigins = (process.env.CORS_ORIGIN || "http://localhost:5173")
   .split(",")
   .map((o) => o.trim())
@@ -42,10 +40,9 @@ const allowedOrigins = (process.env.CORS_ORIGIN || "http://localhost:5173")
 
 const corsOptions = {
   origin: function (origin, callback) {
-    // Allow non-browser clients (curl, mobile, server-to-server) with no origin.
-    // For disallowed browser origins we simply withhold the CORS headers
-    // (callback(null, false)) so the browser blocks the response — no noisy
-    // 500s, which is the standard cors pattern.
+    // No origin means a non-browser client (curl, mobile) — let those through.
+    // For a disallowed origin we just drop the CORS headers so the browser
+    // blocks it, rather than throwing and logging a 500 on every request.
     if (!origin || allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
@@ -56,9 +53,8 @@ const corsOptions = {
   allowedHeaders: ['Content-Type', 'Authorization'],
 };
 
-// CSP is disabled because it breaks the self-hosted Swagger UI (inline
-// scripts/styles). The API itself serves JSON, so CSP adds little here; all
-// other helmet protections (HSTS, noSniff, frameguard, etc.) stay enabled.
+// CSP off because it breaks Swagger UI's inline scripts/styles, and the API
+// only serves JSON anyway. The rest of helmet (HSTS, noSniff, etc.) stays on.
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(compression());
 app.use(cors(corsOptions));
@@ -69,10 +65,8 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use(sanitizeRequest);
 app.use(express.static(path.resolve("./public")));
 
-// Global rate limit as a baseline; stricter auth limits live on auth routes.
 app.use("/api/v1", limiter);
 
-// Health check endpoint for Render
 app.get("/health", (req, res) => {
   res.status(200).json({ status: "ok", timestamp: new Date().toISOString() });
 });
@@ -91,7 +85,6 @@ app.use("/api/v1/community-post", communityPostRoutes);
 app.use("/api/v1/community-comments", communityCommentRoutes);
 app.use("/api/v1/community-chat", communityChatRoutes);
 
-// Swagger Documentation Route
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.use((err, req, res, _next) => {
