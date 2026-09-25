@@ -59,7 +59,7 @@ export default function EditProfile() {
                 } catch {
                     setUsernameAvailable(true); // Username is available (404)
                 }
-            } catch (error) {
+            } catch {
                 setUsernameAvailable(false);
             } finally {
                 setCheckingUsername(false);

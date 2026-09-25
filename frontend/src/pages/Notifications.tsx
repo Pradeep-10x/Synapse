@@ -107,7 +107,7 @@ export default function NotificationsPage() {
       await notificationAPI.markAsRead();
       markAllAsRead();
       toast.success('All marked as read');
-    } catch (error) {
+    } catch {
       toast.error('Failed to mark as read');
     }
   };
@@ -117,7 +117,7 @@ export default function NotificationsPage() {
       await notificationAPI.deleteNotifications();
       clearNotifications();
       toast.success('Notifications cleared');
-    } catch (error) {
+    } catch {
       toast.error('Failed to clear notifications');
     }
   };

@@ -100,7 +100,7 @@ export default function ProfilePage() {
         const data = res.data.data;
         setProfileUser(data);
         setIsFollowing(data.isFollowing || false);
-      } catch (error: any) {
+      } catch {
         toast.error('User not found');
         navigate('/feed');
       } finally {

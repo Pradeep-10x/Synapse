@@ -116,7 +116,7 @@ export default function ReelsPage() {
             : reel
         )
       );
-    } catch (error) {
+    } catch {
       console.error('Failed to update views');
     }
   };
@@ -141,7 +141,7 @@ export default function ReelsPage() {
             : reel
         )
       );
-    } catch (error) {
+    } catch {
       console.error('Failed to like reel');
     }
   };

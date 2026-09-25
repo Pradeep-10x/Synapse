@@ -334,7 +334,7 @@ export default function CommunityDetail() {
             await communityPostAPI.delete(postId);
             setPosts(prev => prev.filter(p => p._id !== postId));
             toast.success('Post deleted');
-        } catch (error) {
+        } catch {
             toast.error('Failed to delete post');
         }
     };
@@ -387,7 +387,7 @@ export default function CommunityDetail() {
             }));
 
             setCommentInputs(prev => ({ ...prev, [postId]: '' }));
-        } catch (error) {
+        } catch {
             toast.error('Failed to add comment');
         } finally {
             setSubmittingComment(prev => ({ ...prev, [postId]: false }));
@@ -408,7 +408,7 @@ export default function CommunityDetail() {
                 return post;
             }));
             toast.success('Comment deleted');
-        } catch (error) {
+        } catch {
             toast.error('Failed to delete comment');
         }
     };
