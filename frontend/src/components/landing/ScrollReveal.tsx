@@ -4,9 +4,9 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 interface ScrollRevealProps {
   children: ReactNode;
   className?: string;
-  /** Delay in ms before animation runs (for stagger). */
+  /** ms to wait before revealing, used to stagger siblings */
   delay?: number;
-  /** Optional: trigger earlier (e.g. rootMargin bottom). */
+  /** IntersectionObserver rootMargin, e.g. a negative bottom fires it later */
   rootMargin?: string;
 }
 

@@ -2,16 +2,15 @@ import { useEffect } from 'react';
 import { Navigate } from 'react-router-dom';
 import Header from '@/components/landing/Header';
 import HeroSection from '@/components/landing/HeroSection';
+import CapabilitiesStrip from '@/components/landing/CapabilitiesStrip';
 import OverviewSection from '@/components/landing/OverviewSection';
 import FeaturesSection from '@/components/landing/FeaturesSection';
+import CtaSection from '@/components/landing/CtaSection';
 import Footer from '@/components/landing/Footer';
 import { useAuthStore } from '@/store/authStore';
-import { useInView } from '@/hooks/useInView';
 
 export default function Landing() {
   const { isAuthenticated, isCheckingAuth, isAuthChecked, checkAuth } = useAuthStore();
-  const [overviewRef, overviewInView] = useInView();
-  const [featuresRef, featuresInView] = useInView();
 
   useEffect(() => {
     if (!isAuthenticated && !isCheckingAuth && !isAuthChecked) {
@@ -21,7 +20,7 @@ export default function Landing() {
 
   if (isCheckingAuth) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#0a0a12] text-[#9ca3af]">
+      <div className="min-h-screen flex items-center justify-center bg-[#f6f4ef] text-neutral-500">
         Checking your session...
       </div>
     );
@@ -32,32 +31,15 @@ export default function Landing() {
   }
 
   return (
-    <div className="min-h-dvh  flex flex-col bg-black">
+    <div className="landing-bg relative min-h-dvh flex flex-col">
       <Header />
-      <main className="flex-1">
+      <main className="relative z-10 flex-1">
         <HeroSection />
-
-        <div
-          ref={overviewRef}
-          id="overview"
-          className="scroll-mt-16 min-h-[50vh]"
-          aria-hidden={!overviewInView}
-        >
-          {overviewInView && <OverviewSection />}
-        </div>
-
-        <div
-          ref={featuresRef}
-          id="features"
-          className="scroll-mt-16 min-h-[40vh]"
-          aria-hidden={!featuresInView}
-        >
-          {featuresInView && <FeaturesSection />}
-        </div>
-
-        <div id="docs" className="scroll-mt-16">
-          <Footer />
-        </div>
+        <CapabilitiesStrip />
+        <OverviewSection />
+        <FeaturesSection />
+        <CtaSection />
+        <Footer />
       </main>
     </div>
   );

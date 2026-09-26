@@ -1,24 +1,25 @@
 export default function Footer() {
   return (
-    <footer className="relative z-10 h-14 bg-black/60 backdrop-blur-md border-t border-white/5">
-        <hr className="w-full border-t-4" />
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between">
-        <span className="text-sm text-white/80">
-          © 2024 Synapse
+    <footer className="relative z-10 border-t border-black/[0.07]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <span className="text-sm text-neutral-500">
+          © {new Date().getFullYear()} Synapse
         </span>
         <div className="flex items-center gap-6">
-          {/* <a
-            href="#terms"
-            className="text-sm text-white/80 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded"
+          <a
+            href="https://github.com/Pradeep-10x/Synapse"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-neutral-500 hover:text-neutral-900 transition-colors"
           >
-            Terms
+            GitHub
           </a>
           <a
-            href="#privacy"
-            className="text-sm text-white/80 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded"
+            href="#hero"
+            className="text-sm text-neutral-500 hover:text-neutral-900 transition-colors"
           >
-            Privacy
-          </a> */}
+            Back to top ↑
+          </a>
         </div>
       </div>
     </footer>

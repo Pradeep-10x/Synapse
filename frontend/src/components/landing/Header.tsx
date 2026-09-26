@@ -2,68 +2,45 @@ import { Link } from "react-router-dom";
 
 export default function Header() {
   return (
-    <header className="fixed top-0 inset-x-0 z-50">
-      <div className="h-16 bg-black/50 backdrop-blur-md border-b border-white/10" >
-        <div className="max-w-7xl mx-auto h-full px-1 flex items-center justify-between">
+    <header className="fixed top-0 inset-x-0 z-50 border-b border-black/[0.07] bg-[#f6f4ef]/80 backdrop-blur-md">
+      <div className="max-w-6xl mx-auto h-16 px-6 flex items-center justify-between">
+        <Link to="/" className="flex items-center gap-2">
+          <img src="/logo.png" alt="" className="w-7 h-7" />
+          <span className="font-display text-neutral-900 text-xl font-bold tracking-[-0.02em]">
+            Synapse
+          </span>
+        </Link>
 
-        <Link to="/" className="flex items-center">
-  <img
-    src="/logo.png"
-    alt="Synapse Logo"
-    className="w-[35px] shrink-0"
-    style={{ marginRight: "10px", marginTop: "1px" }}
-  />
-  <span className="text-white text-lg font-medium tracking-wide">
-    SYNAPSE
-  </span>
-</Link>
-
-
-
-          {/* Right: Nav */}
-          <div className="flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-8 text-sm">
           <a
-              href="#features"
-              className="text-md text-white/70 hover:text-white transition"
-            >
-             Features
-            </a>
-            <a
-              href="#architecture"
-              className="text-md text-white/70 hover:text-white transition"
-            >
-              Docs
-            </a>
-            <a
-              href="https://github.com/Pradeep-10x/Synapse"
-              className="text-md text-white/70 hover:text-white transition"
-            >
-              GitHub
-            </a>
+            href="#features"
+            className="text-neutral-500 hover:text-neutral-900 transition-colors"
+          >
+            Features
+          </a>
+          <a
+            href="https://github.com/Pradeep-10x/Synapse"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-neutral-500 hover:text-neutral-900 transition-colors"
+          >
+            GitHub
+          </a>
+        </nav>
 
-           
-
-            {/* Menu Button */}
-             <Link
-            to="/login"  >
-            <button
-  className="
-    bg-[#2B2A33] text-white
-    px-[11px] py-[5px]
-    rounded-[7px]
-    border border-transparent
-    hover:border-white
-    transition-colors duration-150
-  "
->
-
-  Login
-</button>
-</Link>
-
-
-          </div>
-
+        <div className="flex items-center gap-3 sm:gap-5">
+          <Link
+            to="/login"
+            className="text-sm font-medium text-neutral-600 hover:text-neutral-900 transition-colors"
+          >
+            Log in
+          </Link>
+          <Link
+            to="/register"
+            className="text-sm font-semibold text-white bg-neutral-900 hover:bg-neutral-700 px-4 py-2 rounded-full transition-colors"
+          >
+            Sign up
+          </Link>
         </div>
       </div>
     </header>

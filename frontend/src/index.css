@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-sans: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
   --color-synapse-bg: #0a0a0c;
@@ -33,10 +34,12 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply antialiased font-sans text-[var(--synapse-text)] bg-[var(--synapse-bg)];
-    /* Subtle noise texture */
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
   }
 
   /* Custom scrollbar for Webkit */
@@ -103,7 +106,53 @@
   }
 }
 
-/* Touch optimisation — only below desktop */
+/* Landing page styles */
+
+/* Warm off-white paper instead of flat white */
+.landing-bg {
+  background-color: #f6f4ef;
+}
+
+
+/* Hand-drawn underline that draws itself in once the element scrolls into view */
+.accent-underline path {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  transition: stroke-dashoffset 0.9s ease-out 0.35s;
+}
+
+.is-visible .accent-underline path,
+.accent-underline.is-visible path {
+  stroke-dashoffset: 0;
+}
+
+/* Fade and rise on reveal. Only animates transform/opacity to stay off the main thread. */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s ease-out;
+}
+
+.scroll-animate.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .scroll-animate {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Bigger tap targets on touch/mobile */
 @media (max-width: 1023px) {
   button:not(.dot-btn),
   a,
