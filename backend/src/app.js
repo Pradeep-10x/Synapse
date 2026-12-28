@@ -68,11 +68,14 @@ app.use(express.static(path.resolve("./public")));
 
 app.use("/api/v1", limiter);
 
+// EC2 runs each release from releases/<commit>/src/app.js.
+const release = new URL(import.meta.url).pathname.match(/\/releases\/([a-f0-9]{40})\/src\/app\.js$/)?.[1];
+
 app.get("/health", (req, res) => {
   if (mongoose.connection.readyState !== 1) {
     return res.status(503).json({ status: "unavailable" });
   }
-  res.status(200).json({ status: "ok", timestamp: new Date().toISOString() });
+  res.status(200).json({ status: "ok", timestamp: new Date().toISOString(), release });
 });
 
 app.use("/api/v1/user", userRouter);
