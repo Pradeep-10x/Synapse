@@ -1,4 +1,5 @@
-import { describe, it, expect, beforeAll, afterAll, afterEach } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, afterEach, vi } from "vitest";
+import mongoose from "mongoose";
 import supertest from "supertest";
 import { connectTestDB, clearTestDB, disconnectTestDB } from "../helpers/db.js";
 
@@ -30,6 +31,16 @@ afterEach(async () => {
 
 afterAll(async () => {
   await disconnectTestDB();
+});
+
+it("reports an unavailable database to deployment health checks", async () => {
+  await request.get("/health").expect(200);
+  const state = vi.spyOn(mongoose.connection, "readyState", "get").mockReturnValue(0);
+  try {
+    await request.get("/health").expect(503);
+  } finally {
+    state.mockRestore();
+  }
 });
 
 describe("POST /api/v1/user/register", () => {

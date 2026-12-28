@@ -1,0 +1,10 @@
+[Unit]
+Description=Check Synapse main for successful builds
+
+[Timer]
+OnBootSec=1min
+OnUnitInactiveSec=2min
+AccuracySec=10s
+
+[Install]
+WantedBy=timers.target

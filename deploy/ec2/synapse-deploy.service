@@ -1,0 +1,12 @@
+[Unit]
+Description=Deploy the latest Synapse backend that passed GitHub Actions
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=synapse-deploy
+Group=synapse-deploy
+ExecStart=/usr/local/bin/synapse-deploy
+TimeoutStartSec=10min
+PrivateTmp=true

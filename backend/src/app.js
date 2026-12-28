@@ -1,4 +1,5 @@
 import express from 'express';
+import mongoose from "mongoose";
 import dotenv from 'dotenv';
 import cors from "cors"
 dotenv.config();
@@ -68,6 +69,9 @@ app.use(express.static(path.resolve("./public")));
 app.use("/api/v1", limiter);
 
 app.get("/health", (req, res) => {
+  if (mongoose.connection.readyState !== 1) {
+    return res.status(503).json({ status: "unavailable" });
+  }
   res.status(200).json({ status: "ok", timestamp: new Date().toISOString() });
 });
 
